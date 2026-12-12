@@ -1,0 +1,90 @@
+/* ============================================================
+   PERSOANA 2: cardul „Azi”
+
+   Etapa 2 · stilul pentru telefon (mobile-first):
+   [ ] card cu fundal albastru deschis (var(--culoare-cer)), margine subțire și colțuri rotunjite
+   [ ] tot conținutul centrat (text-align)
+   [ ] orașul scris mare; data, mai mică și într-o culoare mai discretă
+   [ ] iconița și temperatura una lângă alta, pe același rând (display: flex), amândouă foarte mari
+   [ ] descrierea sub ele, apoi minimul și maximul, într-o culoare discretă
+
+   Etapa 3 · ecran lat, @media (min-width: 700px):
+   [ ] padding mai mare în card
+   [ ] iconița și temperatura și mai mari
+
+   Culorile sunt în baza.css, ca variabile: var(--culoare-cer) etc.
+   Cum arată pagina: vezi SPECIFICATIE.md și pozele din images/.
+
+   Sesiunea 24:
+   [ ] rândul „Cea mai caldă zi” (#cea-mai-calda): îngroșat, în culoarea accent
+   ============================================================ */
+
+#azi {
+    background-color: var(--culoare-cer);
+    border: 1px solid var(--culoare-bordura);
+    border-radius: 16px;
+    padding: 28px 16px 24px;
+    width: 100%;
+    text-align: center;
+}
+
+#azi-oras {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+#azi-data {
+    font-size: 0.95rem;
+    color: var(--culoare-text-slab);
+    margin: 4px 0 8px;
+}
+
+.azi-acum {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+#azi-icoana {
+    font-size: 4.75rem;
+    line-height: 1;
+}
+
+#azi-temp {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 0.9;
+    margin: 0;
+}
+
+#azi-descriere {
+    font-size: 1.15rem;
+    margin: 4px 0 6px;
+}
+
+#azi .limite {
+    color: var(--culoare-text-slab);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+@media (min-width: 700px) {
+    #azi {
+        padding: 36px 24px 32px;
+    }
+
+    #azi-oras {
+        font-size: 2rem;
+    }
+
+    #azi-icoana {
+        font-size: 5.75rem;
+    }
+
+    #azi-temp {
+        font-size: 5.25rem;
+    }
+}

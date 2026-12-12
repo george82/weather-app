@@ -1,0 +1,174 @@
+/* ============================================================
+   PERSOANA 1: header, formular, mesaje, footer
+
+   Etapa 2 · stilul pentru telefon (mobile-first):
+   [ ] header cu fundal închis și text deschis
+   [ ] logo-ul, apoi formularul, unul sub altul
+   [ ] formularul pe un rând: câmpul ia tot spațiul liber, butonul rămâne la dreapta (display: flex)
+   [ ] eticheta (label) rămâne în HTML, dar o ascunzi din vedere:
+       position: absolute; width: 1px; height: 1px; overflow: hidden
+   [ ] câmpul de text și butonul: padding, colțuri rotunjite, buton coral
+   [ ] butonul se schimbă când treci cu mouse-ul peste el (:hover)
+   [ ] mesajul de eroare și cel de stare: culori diferite, ca să se deosebească
+   [ ] footer centrat, cu text mic și discret
+
+   Etapa 3 · ecran lat, @media (min-width: 700px):
+   [ ] logo-ul și formularul pe același rând, formularul în dreapta (flex-direction: row)
+   [ ] formularul are o lățime fixă, de aproximativ 420px
+
+   Sesiunea 24 · orașele recente și filtrul:
+   [ ] stil de pastilă pentru butoanele din #recente (.recent): margine rotunjită, hover cu accent
+   [ ] rândul cu filtrul (eticheta, select-ul și rezultatul) pe un rând, cu rezultatul scris îngroșat
+
+   Culorile sunt în baza.css, ca variabile: var(--culoare-accent) etc.
+   Cum arată pagina: vezi SPECIFICATIE.md și pozele din images/.
+   ============================================================ */
+
+
+
+
+header {
+    background-color: var(--culoare-text);
+    color: var(--culoare-card);
+    padding: 18px 16px 16px;
+}
+
+header .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+header .logo-wrapper {
+    display: contents;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    order: 1;
+    color: var(--culoare-card);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+header #stare {
+    order: 3;
+    margin: 0;
+    color: #c9c5c4;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+header .form-wrapper {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+header label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+header .formular {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header .formular input,
+header .formular button {
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+header .formular input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+    background-color: var(--culoare-card);
+    color: var(--culoare-text);
+    font-weight: 400;
+}
+
+header .formular input::placeholder {
+    color: #8a8685;
+}
+
+header .formular button {
+    flex-shrink: 0;
+    padding: 0 22px;
+    background-color: var(--culoare-accent);
+    color: var(--culoare-card);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+header .formular button:hover {
+    background-color: #a31e0a;
+}
+
+header #eroare-oras {
+    margin: 0;
+    color: var(--culoare-eroare);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+header #eroare-oras:empty {
+    display: none;
+}
+
+@media (min-width: 700px) {
+    header {
+        padding: 22px 24px;
+    }
+
+    header .container {
+        grid-template-columns: 1fr 420px;
+        align-items: center;
+        column-gap: 32px;
+    }
+
+    header .logo-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    header .logo,
+    header #stare,
+    header .form-wrapper {
+        order: 0;
+    }
+
+    header .logo {
+        font-size: 1.75rem;
+    }
+
+    header .form-wrapper {
+        width: 420px;
+        justify-self: end;
+    }
+}
+
+footer {
+    text-align: center;
+    font-size: 0.7em;
+    font-weight: normal;
+    color: var(--culoare-text-slab);
+    margin: 0;
+}
