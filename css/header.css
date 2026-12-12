@@ -114,6 +114,7 @@ header .formular button {
     color: var(--culoare-card);
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.3s ease;
 }
 
 header .formular button:hover {
@@ -163,6 +164,30 @@ header #eroare-oras:empty {
         width: 420px;
         justify-self: end;
     }
+}
+
+header #recente {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    justify-content: space-between;
+}
+
+header #recente button {
+    border-radius: 8px;
+    padding: 5px 14px;
+    background-color: var(--culoare-accent);
+    color: var(--culoare-card);
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-size: 0.7rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+header #recente button:hover {
+    background-color: #a31e0a;
 }
 
 footer {

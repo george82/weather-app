@@ -15,3 +15,40 @@
    Test în Console (F12): valideazaOras("") și valideazaOras("Cluj")
    Fișa funcțiilor echipei: vezi GHID-SESIUNI.md
    ============================================================ */
+
+document.getElementById("camp-oras").value = "";
+
+function valideazaOras(text) {
+  if (text.trim() === "") {
+    document.getElementById("eroare-oras").textContent =
+      "Câmpul este obligatoriu";
+    console.log("Câmpul este obligatoriu");
+    return "Câmpul este obligatoriu";
+  }
+  if (text.length < 2) {
+    document.getElementById("eroare-oras").textContent =
+      "Câmpul trebuie să conțină cel puțin 2 litere";
+    console.log("Câmpul trebuie să conțină cel puțin 2 litere");
+    return "Câmpul trebuie să conțină cel puțin 2 litere";
+  }
+
+  let containsNumber = false;
+
+  for (let i = 0; i <= 9; i++) {
+    if (text.includes(i.toString())) {
+      containsNumber = true;
+      break;
+    }
+  }
+
+  if (containsNumber) {
+    document.getElementById("eroare-oras").textContent =
+      "Câmpul nu trebuie să conțină cifre";
+    console.log("Câmpul nu trebuie să conțină cifre");
+    return "Câmpul nu trebuie să conțină cifre";
+  }
+
+  document.getElementById("eroare-oras").textContent = "";
+  console.log("Orasul este valid");
+  return "";
+}

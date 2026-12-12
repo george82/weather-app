@@ -18,3 +18,34 @@
        apoi arataFiltru() (Persoana 1) și arataCeaMaiCalda() (tu)
    [ ] după ce a mers, salvează orașul (salveazaOras) și redesenează butoanele (deseneazaRecente)
    ============================================================ */
+
+let latitude = 0;
+let longitude = 0;
+
+async function cautaVremea(oras) {
+  console.log("Cautare vremea pentru oras: " + oras);
+  let city =
+    "https://geocoding-api.open-meteo.com/v1/search?name=" +
+    oras +
+    "&count=1&language=ro";
+
+  fetch(city)
+    .then(async (response) => await response.json())
+    .then(async (data) => {
+      latitude = data.results[0].latitude;
+      longitude = data.results[0].longitude;
+      let url =
+        "https://api.open-meteo.com/v1/forecast?latitude=" +
+        latitude +
+        "&longitude=" +
+        longitude +
+        "&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin";
+
+      fetch(url)
+        .then(async (response) => await response.json())
+        .then(async (data) => {
+          console.log(data);
+        });
+    })
+    .catch((error) => console.error("Error:", error));
+}

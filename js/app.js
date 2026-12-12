@@ -14,3 +14,14 @@
    [ ] la pornirea paginii: desenează butoanele recente și caută ultimul oraș salvat
        (sau un oraș la alegere, dacă nu e niciunul)
    ============================================================ */
+
+document
+  .getElementById("formular-oras")
+  .addEventListener("submit", function (event) {
+    event.preventDefault();
+    let oras = document.getElementById("camp-oras").value;
+    valideazaOras(oras);
+    if (valideazaOras(oras) === "") {
+      cautaVremea(oras);
+    }
+  });

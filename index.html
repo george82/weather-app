@@ -8,6 +8,11 @@
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/azi.css" />
     <link rel="stylesheet" href="css/prognoza.css" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://open-meteo.com/favicon.ico"
+    />
 
     <!-- JavaScript: fișierele sunt pregătite, dar goale. Le scrieți în sesiunile 23 și 24.
        „defer” = browserul le rulează abia după ce a citit toată pagina.
@@ -52,6 +57,13 @@
             <button type="submit">Caută</button>
           </form>
           <p id="eroare-oras"></p>
+          <div id="recente">
+            <button data-oras="Cluj-Napoca">Cluj-Napoca</button>
+            <button data-oras="București">București</button>
+            <button data-oras="Iasi">Iași</button>
+            <button data-oras="Timisoara">Timișoara</button>
+            <button data-oras="Oradea">Oradea</button>
+          </div>
         </div>
       </div>
     </header>
@@ -75,7 +87,8 @@
         </div>
         <p id="azi-descriere">Parțial noros</p>
         <p class="limite">
-          Minim <span id="azi-min">-1°</span> · Maxim <span id="azi-max">4°</span>
+          Minim <span id="azi-min">-1°</span> · Maxim
+          <span id="azi-max">4°</span>
         </p>
       </section>
 
@@ -94,27 +107,37 @@
           <div class="zi">
             <p class="zi-nume">mie</p>
             <p class="zi-icoana">☀️</p>
-            <p class="zi-temp"><span class="maxim">5°</span> <span class="minim">-2°</span></p>
+            <p class="zi-temp">
+              <span class="maxim">5°</span> <span class="minim">-2°</span>
+            </p>
           </div>
           <div class="zi">
             <p class="zi-nume">joi</p>
             <p class="zi-icoana">🌧️</p>
-            <p class="zi-temp"><span class="maxim">6°</span> <span class="minim">1°</span></p>
+            <p class="zi-temp">
+              <span class="maxim">6°</span> <span class="minim">1°</span>
+            </p>
           </div>
           <div class="zi">
             <p class="zi-nume">vin</p>
             <p class="zi-icoana">☁️</p>
-            <p class="zi-temp"><span class="maxim">4°</span> <span class="minim">0°</span></p>
+            <p class="zi-temp">
+              <span class="maxim">4°</span> <span class="minim">0°</span>
+            </p>
           </div>
           <div class="zi">
             <p class="zi-nume">sâm</p>
             <p class="zi-icoana">🌨️</p>
-            <p class="zi-temp"><span class="maxim">1°</span> <span class="minim">-4°</span></p>
+            <p class="zi-temp">
+              <span class="maxim">1°</span> <span class="minim">-4°</span>
+            </p>
           </div>
           <div class="zi">
             <p class="zi-nume">dum</p>
             <p class="zi-icoana">⛅</p>
-            <p class="zi-temp"><span class="maxim">3°</span> <span class="minim">-3°</span></p>
+            <p class="zi-temp">
+              <span class="maxim">3°</span> <span class="minim">-3°</span>
+            </p>
           </div>
         </div>
       </section>
