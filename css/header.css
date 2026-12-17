@@ -72,7 +72,7 @@ header .form-wrapper {
     width: 100%;
 }
 
-header label {
+header .formular label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -168,32 +168,62 @@ header #eroare-oras:empty {
 
 header #recente {
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     gap: 6px;
-    justify-content: space-between;
 }
 
-header #recente button {
-    border-radius: 8px;
-    padding: 5px 14px;
-    background-color: var(--culoare-accent);
+header #recente:empty {
+    display: none;
+}
+
+header #recente .recent {
+    border: 1px solid #8a8685;
+    border-radius: 999px;
+    padding: 4px 12px;
+    background-color: transparent;
     color: var(--culoare-card);
     font-weight: 700;
     cursor: pointer;
-    border: none;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-family: inherit;
-    transition: all 0.3s ease;
 }
 
-header #recente button:hover {
-    background-color: #a31e0a;
+header #recente .recent:hover {
+    background-color: var(--culoare-accent);
+    border-color: var(--culoare-accent);
+}
+
+header .filtru {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+header .filtru label {
+    color: #c9c5c4;
+    font-size: 0.85rem;
+}
+
+header #filtru-zile {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--culoare-text);
+    background-color: var(--culoare-card);
+}
+
+header #rezultat-filtru {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--culoare-card);
 }
 
 footer {
     text-align: center;
-    font-size: 0.7em;
-    font-weight: normal;
+    font-size: 0.85rem;
     color: var(--culoare-text-slab);
-    margin: 0;
+    padding: 8px 16px 28px;
 }

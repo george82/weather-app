@@ -71,6 +71,16 @@
     margin: 0;
 }
 
+#cea-mai-calda {
+    margin-top: 10px;
+    font-weight: 700;
+    color: var(--culoare-accent);
+}
+
+#cea-mai-calda:empty {
+    display: none;
+}
+
 @media (min-width: 700px) {
     #azi {
         padding: 36px 24px 32px;

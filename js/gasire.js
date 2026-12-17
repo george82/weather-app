@@ -1,24 +1,40 @@
 /* ============================================================
-   PERSOANA 2 · Sesiunea 24: gasire.js   (căutare)
+   PERSOANA 2 · Sesiunea 24: gasire.js
 
-   Căutarea = găsești într-un array elementul (sau elementele) care te interesează.
-
-   De scris:
-   [ ] ziCeaMaiCalda(zile)
-         întoarce ziua cu cel mai mare maxim, dintr-un array de obiecte { data, max, min, cod }
-         (ajută un forEach cu if, care ține minte cea mai bună zi de până acum)
-   [ ] arataCeaMaiCalda()
-         scrie în #cea-mai-calda un text ca „Cea mai caldă zi: joi, 6°C”
-         (ultimaPrognoza.zile e array-ul; numele zilei îl faci cu toLocaleDateString, ca în randare.js)
-   [ ] cautaInRecente(text)
-         întoarce orașele recente care CONȚIN textul scris, fără să conteze literele mari / mici
-         (ajută citesteOraseRecente, toLowerCase, filter și includes)
-   [ ] cât scrii în câmpul de oraș (evenimentul "input"), arată doar orașele recente găsite:
-         deseneazaRecente(cautaInRecente(...))
-
-   În index.html (în <section id="azi">): un <p id="cea-mai-calda">.
-
-   Test în Console (F12):
-     ziCeaMaiCalda([{ data: "2026-11-25", max: 4, min: 0, cod: 3 }, { data: "2026-11-26", max: 9, min: 2, cod: 1 }])
-     cautaInRecente("cl")
+   ziCeaMaiCalda, arataCeaMaiCalda, cautaInRecente.
    ============================================================ */
+
+function ziCeaMaiCalda(zile) {
+  let ceaMaiBuna = zile[0];
+
+  zile.forEach((zi) => {
+    if (zi.max > ceaMaiBuna.max) {
+      ceaMaiBuna = zi;
+    }
+  });
+
+  return ceaMaiBuna;
+}
+
+function arataCeaMaiCalda() {
+  if (!ultimaPrognoza) return;
+
+  const zi = ziCeaMaiCalda(ultimaPrognoza.zile);
+  const inFahrenheitAcum = unitate === "F";
+  const grade = inFahrenheitAcum ? celsiusInFahrenheit(zi.max) : zi.max;
+  const simbol = inFahrenheitAcum ? "°F" : "°C";
+
+  document.querySelector("#cea-mai-calda").textContent =
+    "Cea mai caldă zi: " + numeZi(zi.data) + ", " + grade + simbol;
+}
+
+function cautaInRecente(text) {
+  const cautat = text.trim().toLowerCase();
+  return citesteOraseRecente().filter((oras) =>
+    oras.toLowerCase().includes(cautat),
+  );
+}
+
+document.querySelector("#camp-oras").addEventListener("input", function (event) {
+  deseneazaRecente(cautaInRecente(event.target.value));
+});

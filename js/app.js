@@ -1,27 +1,34 @@
 /* ============================================================
-   PERSOANA 1 · Sesiunea 23: app.js (ultimul fișier din index.html)
+   PERSOANA 1 · Sesiunea 23 și 24: app.js
 
-   De scris:
-   [ ] alege formularul (#formular-oras) și câmpul (#camp-oras)
-   [ ] pe evenimentul "submit": oprește reîncărcarea paginii
-   [ ] verifică textul cu valideazaOras și arată mesajul cu arataEroare
-   [ ] dacă mesajul nu e "", oprește-te; altfel cheamă cautaVremea cu textul curățat
-
-   Sesiunea 24:
-   [ ] în index.html, sub formular: <div id="recente"></div> (aici se desenează butoanele)
-   [ ] un singur listener pe #recente (delegare): citește data-oras de pe butonul apăsat
-       și caută din nou orașul
-   [ ] la pornirea paginii: desenează butoanele recente și caută ultimul oraș salvat
-       (sau un oraș la alegere, dacă nu e niciunul)
+   Ascultă formularul și lista de orașe recente.
+   La pornire caută ultimul oraș salvat, sau Cluj-Napoca.
    ============================================================ */
 
-document
-  .getElementById("formular-oras")
-  .addEventListener("submit", function (event) {
-    event.preventDefault();
-    let oras = document.getElementById("camp-oras").value;
-    valideazaOras(oras);
-    if (valideazaOras(oras) === "") {
-      cautaVremea(oras);
-    }
-  });
+document.querySelector("#formular-oras").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const text = document.querySelector("#camp-oras").value.trim();
+  const mesaj = valideazaOras(text);
+
+  if (mesaj !== "") {
+    arataEroare(mesaj);
+    return;
+  }
+
+  arataEroare("");
+  cautaVremea(text);
+});
+
+document.querySelector("#recente").addEventListener("click", function (event) {
+  const buton = event.target.closest("button");
+  if (!buton || !buton.dataset.oras) return;
+
+  document.querySelector("#camp-oras").value = buton.dataset.oras;
+  arataEroare("");
+  cautaVremea(buton.dataset.oras);
+});
+
+const orasePornire = citesteOraseRecente();
+deseneazaRecente(orasePornire);
+cautaVremea(orasePornire[0] || "Cluj-Napoca");
