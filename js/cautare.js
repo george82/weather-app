@@ -40,7 +40,6 @@ async function cautaVremea(oras) {
         "&longitude=" +
         longitude +
         "&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin";
-
       fetch(url)
         .then(async (response) => await response.json())
         .then(async (data) => {
